@@ -203,7 +203,10 @@ function beep(freq, ms, volume) {
 }
 
 const beepWarning = () => beep(880, 150, 0.4)
-const beepEnd = () => beep(520, 900, 0.6)
+const beepEnd = () => {
+    beep(660, 160, 0.6)
+    setTimeout(() => beep(880, 320, 0.5), 330)
+}
 
 const ICON_PLAY = '<path d="M7 4.5v15l12-7.5z"></path>'
 const ICON_PAUSE = '<path d="M8 5v14"></path><path d="M16 5v14"></path>'
