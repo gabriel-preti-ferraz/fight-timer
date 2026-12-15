@@ -388,6 +388,21 @@ h4 {
     background: var(--alert);
 }
 
+.footer p {
+    text-align: center;
+}
+
+.footer a {
+    text-decoration: underline;
+    font-weight: 500;
+    color: var(--text);
+    transition: .3s;
+}
+
+.footer a:hover {
+    font-size: 1.05rem;
+}
+
 @media (max-width: 640px) {
     .app {
         padding: 1.25rem 1.25rem 2rem;

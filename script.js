@@ -54,6 +54,7 @@ const translations = {
         rest: 'REST',
         nextRest: 'Next: rest · {time}',
         nextRound: 'Next: round {n} · {time}',
+        footer: 'Developed by',
     },
     pt: {
         tagline: 'Ciclo infinito: round, descanso, round, até você parar.',
@@ -81,6 +82,7 @@ const translations = {
         rest: 'DESCANSO',
         nextRest: 'Próximo: descanso · {time}',
         nextRound: 'Próximo: round {n} · {time}',
+        footer: 'Desenvolvido por',
     },
 }
 
