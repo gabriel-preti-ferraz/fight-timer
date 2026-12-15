@@ -407,6 +407,10 @@ document.addEventListener('visibilitychange', () => {
     }
 })
 
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js")
+}
+
 currentLang = detectLanguage()
 setIdleState()
 applyTranslations()
