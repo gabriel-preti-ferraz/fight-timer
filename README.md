@@ -8,7 +8,7 @@
 
 <img src="assets/desktop.png">
 
-> A simple, distraction-free interval timer for combat sports. Set the round and rest times, press start, and it cycles round → rest → round until you stop it, with audible warnings in the last 10 seconds and at the end of every phase.
+> A simple interval timer for combat sports. Set the round and rest times, press start, and it cycles round → rest → round until you stop it, with audible warnings in the last 10 seconds and at the end of every phase.
 
 <p align="center">Visit the project <a href="https://gabriel-preti-ferraz.github.io/fight-timer/" target="_blank">here!</a></p>
 
