@@ -22,7 +22,7 @@ The project is still under development, and the next updates will focus on the f
 - [x] Responsive layout (desktop and mobile)
 - [x] English / Portuguese language switch
 - [x] Always-on display (Mobile)
-- [ ] Installable app with offline support (PWA)
+- [x] Installable app with offline support (PWA)
 - [ ] Mobile apps for Android and iOS
 - [ ] Synchronization between devices
 
