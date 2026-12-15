@@ -7,6 +7,134 @@
     <title>Fight Timer</title>
 </head>
 <body>
-    
+    <div class="app">
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="13" r="8"></circle>
+                    <path d="M12 9v4l2.5 2"></path>
+                    <path d="M9.5 2h5"></path>
+                </svg>
+            </div>
+            <h1>Fight Timer</h1>
+        </div>
+        <p class="small">Infinite cycle: round, rest, round—until you stop.</p>
+    </header>
+
+    <main class="layout">
+
+        <!--
+            State classes:
+            .is-rest     -> rest phase
+            .is-warning  -> last 10 seconds
+        -->
+        <section class="card timer" id="timer" aria-label="Cronômetro">
+
+            <div class="timer-top">
+                <span class="pill" id="phase-label">ROUND 1</span>
+                <span class="small" id="next-info">Next: 01:00 rest</span>
+            </div>
+
+            <div class="display" id="display">03:00</div>
+
+            <div class="progress-block">
+                <div class="progress">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="progress-labels small">
+                    <span>Elapsed <span id="elapsed">00:00</span></span>
+                    <span>Total <span id="total">03:00</span></span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn btn-primary" id="start-btn">
+                    <!-- Play icon - Replace to pause (M8 5v14 / M16 5v14) while the timer is running -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 4.5v15l12-7.5z"></path>
+                    </svg>
+                    <span id="start-btn-label">Start</span>
+                </button>
+
+                <button type="button" class="btn btn-secondary" id="reset-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+                        <path d="M3 4v5h5"></path>
+                    </svg>
+                    Restart
+                </button>
+            </div>
+        </section>
+
+        <div class="side">
+
+            <section class="card" aria-labelledby="config-title">
+                <h2 id="config-title">Settings</h2>
+
+                <div class="field">
+
+                    <label for="round-time">Round Time</label>
+
+                    <div class="stepper">
+                        <button type="button" class="icon-btn" aria-label="Reduce round time" data-target="round-time" data-step="-15">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+                        </button>
+                        <input id="round-time" type="text" inputmode="numeric" value="03:00">
+                        <button type="button" class="icon-btn" aria-label="Increase round time" data-target="round-time" data-step="15">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                <label for="rest-time">Rest Time</label>
+                    <div class="stepper">
+                        <button type="button" class="icon-btn" aria-label="Reduce rest time" data-target="rest-time" data-step="-15">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+                        </button>
+                        <input id="rest-time" type="text" inputmode="numeric" value="01:00">
+                        <button type="button" class="icon-btn" aria-label="Increase rest time" data-target="rest-time" data-step="15">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="small">Format: minutes:seconds. The fields are locked while the timer is running.</p>
+            </section>
+
+            <section class="card" aria-labelledby="sounds-title">
+                <div class="card-title-row">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+                        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                    </svg>
+                    <h3 id="sounds-title">Audible Alerts</h3>
+                </div>
+
+                <div class="sound-item">
+                    <span class="dot dot-alert"></span>
+                    <div>
+                        <h4>Last 10 seconds</h4>
+                        <p class="small">Short beep every second, during both the round and the rest period.</p>
+                    </div>
+                </div>
+
+                <div class="sound-item">
+                    <span class="dot"></span>
+                    <div>
+                        <h4>End of Phase</h4>
+                        <p class="small">A long beep, and the next phase begins automatically.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    </div>
 </body>
 </html>
