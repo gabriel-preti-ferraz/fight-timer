@@ -25,19 +25,14 @@
 
     <main class="layout">
 
-        <!--
-            State classes:
-            .is-rest     -> rest phase
-            .is-warning  -> last 10 seconds
-        -->
-        <section class="card timer" id="timer" aria-label="Cronômetro">
+        <section class="card timer" id="timer" aria-label="Timer">
 
             <div class="timer-top">
-                <span class="pill" id="phase-label">ROUND 1</span>
-                <span class="small" id="next-info">Next: 01:00 rest</span>
+                <span class="pill" id="phase-label"></span>
+                <span class="small" id="next-info"></span>
             </div>
 
-            <div class="display" id="display">03:00</div>
+            <div class="display" id="display"></div>
 
             <div class="progress-block">
                 <div class="progress">
@@ -45,14 +40,13 @@
                 </div>
 
                 <div class="progress-labels small">
-                    <span>Elapsed <span id="elapsed">00:00</span></span>
-                    <span>Total <span id="total">03:00</span></span>
+                    <span>Elapsed <span id="elapsed"></span></span>
+                    <span>Total <span id="total"></span></span>
                 </div>
             </div>
 
             <div class="actions">
                 <button type="button" class="btn btn-primary" id="start-btn">
-                    <!-- Play icon - Replace to pause (M8 5v14 / M16 5v14) while the timer is running -->
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M7 4.5v15l12-7.5z"></path>
                     </svg>
@@ -82,7 +76,7 @@
                         <button type="button" class="icon-btn" aria-label="Reduce round time" data-target="round-time" data-step="-15">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
                         </button>
-                        <input id="round-time" type="text" inputmode="numeric" value="03:00">
+                        <input id="round-time" type="text" inputmode="numeric" value="05:00">
                         <button type="button" class="icon-btn" aria-label="Increase round time" data-target="round-time" data-step="15">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
                         </button>
@@ -136,5 +130,7 @@
     </main>
 
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
