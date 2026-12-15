@@ -1,7 +1,7 @@
 {
     "name": "Fight Timer",
     "short_name": "FightTimer",
-    "start_url": "./index-html",
+    "start_url": "./index.html",
     "display": "standalone",
     "background_color": "#e6e6e6",
     "theme_color": "#e6e6e6",
