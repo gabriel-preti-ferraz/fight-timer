@@ -81,7 +81,9 @@ fighttimer/
 ├── index.html     # page structure
 ├── style.css      # visual design
 ├── script.js      # timer logic, sounds and translations
-├── assets/        # bulk files
+├── sw.js          # service worker: caching, offline functionality, and PWA updates
+├── manifest.json  # PWA settings
+├── assets/        # static files
 
 ```
 
