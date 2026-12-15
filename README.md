@@ -24,7 +24,6 @@ The project is still under development, and the next updates will focus on the f
 - [x] Always-on display (Mobile)
 - [x] Installable app with offline support (PWA)
 - [ ] Mobile apps for Android and iOS
-- [ ] Synchronization between devices
 
 ## 🧪 Technologies
 
