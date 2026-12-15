@@ -95,20 +95,6 @@ h4 {
     gap: 0.75rem;
 }
 
-.logo {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text);
-    background: var(--gradient);
-    border: var(--border-card);
-    border-top: 1px solid var(--highlight);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow);
-}
-
 .header-actions {
     display: flex;
     align-items: center;
