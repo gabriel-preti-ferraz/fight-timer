@@ -357,6 +357,11 @@ h4 {
     opacity: 0.6;
 }
 
+.field input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6s;
+}
+
 .card-title-row {
     display: flex;
     align-items: center;

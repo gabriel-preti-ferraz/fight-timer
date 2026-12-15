@@ -381,13 +381,35 @@ function commitSetting(id, secs) {
 }
 
 Object.entries(settingInputs).forEach(([id, input]) => {
-    input.addEventListener('change', () => {
-        const secs = parseTime(input.value)
-        if (secs === null) {
-            input.value = formatTime(settings[id])
-        } else {
-            commitSetting(id, secs)
+    let typed = false
+
+    input.addEventListener('focus', () => {
+        typed = false
+        input.placeholder = formatTime(settings[id])
+        input.value = ''
+    })
+
+    input.addEventListener('input', () => {
+        const raw = input.value.replace(/\D/g, '')
+
+        if (raw === '') {
+            typed = false
+            input.value = ''
+            return
         }
+
+        const digits = raw.slice(-4).padStart(4, '0')
+        input.value = digits.slice(0, 2) + ':' + digits.slice(2)
+        typed = true
+    })
+
+    input.addEventListener('blur', () => {
+        if (typed) {
+            const [m, s] = input.value.split(':').map(Number)
+            commitSetting(id, clamp(m * 60 + s, MIN_SECS, MAX_SECS))
+        }
+        input.value = formatTime(settings[id])
+        input.placeholder = ''
     })
 
     input.addEventListener('keydown', (event) => {

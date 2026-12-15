@@ -71,14 +71,13 @@
                     <h2 id="config-title" data-i18n="settings">Settings</h2>
 
                     <div class="field">
-
                         <label for="round-time" data-i18n="roundTime">Round Time</label>
 
                         <div class="stepper">
                             <button type="button" class="icon-btn" data-i18n-aria="reduceRound" aria-label="Reduce round time" data-target="round-time" data-step="-15">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
                             </button>
-                            <input id="round-time" type="text" inputmode="numeric" value="05:00">
+                            <input id="round-time" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="05:00">
                             <button type="button" class="icon-btn" data-i18n-aria="increaseRound" aria-label="Increase round time" data-target="round-time" data-step="15">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
                             </button>
@@ -87,11 +86,12 @@
 
                     <div class="field">
                         <label for="rest-time" data-i18n="restTime">Rest Time</label>
+                        
                         <div class="stepper">
                             <button type="button" class="icon-btn" data-i18n-aria="reduceRest" aria-label="Reduce rest time" data-target="rest-time" data-step="-15">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
                             </button>
-                            <input id="rest-time" type="text" inputmode="numeric" value="01:00">
+                            <input id="rest-time" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="01:00">
                             <button type="button" class="icon-btn" data-i18n-aria="increaseRest" aria-label="Increase rest time" data-target="rest-time" data-step="15">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
                             </button>
