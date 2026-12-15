@@ -1,4 +1,4 @@
-'use strict';
+'use strict'
 
 const timerEl = document.getElementById('timer')
 const phaseLabelEl = document.getElementById('phase-label')
@@ -26,6 +26,109 @@ const settings = {
     'round-time': 300,
     'rest-time': 60,
 }
+
+const translations = {
+    en: {
+        tagline: 'Infinite cycle: round, rest, round—until you stop.',
+        timerLabel: 'Timer',
+        elapsed: 'Elapsed',
+        total: 'Total',
+        start: 'Start',
+        pause: 'Pause',
+        continue: 'Continue',
+        restart: 'Restart',
+        settings: 'Settings',
+        roundTime: 'Round Time',
+        restTime: 'Rest Time',
+        reduceRound: 'Reduce round time',
+        increaseRound: 'Increase round time',
+        reduceRest: 'Reduce rest time',
+        increaseRest: 'Increase rest time',
+        settingsHint: 'Format: minutes:seconds. The fields are locked while the timer is running.',
+        alerts: 'Audible Alerts',
+        last10: 'Last 10 seconds',
+        last10Desc: 'Short beep every second, during both the round and the rest period.',
+        endPhase: 'End of Phase',
+        endPhaseDesc: 'A long beep, and the next phase begins automatically.',
+        round: 'ROUND',
+        rest: 'REST',
+        nextRest: 'Next: rest · {time}',
+        nextRound: 'Next: round {n} · {time}',
+    },
+    pt: {
+        tagline: 'Ciclo infinito: round, descanso, round, até você parar.',
+        timerLabel: 'Cronômetro',
+        elapsed: 'Decorrido',
+        total: 'Total',
+        start: 'Iniciar',
+        pause: 'Pausar',
+        continue: 'Continuar',
+        restart: 'Reiniciar',
+        settings: 'Configuração',
+        roundTime: 'Tempo do round',
+        restTime: 'Tempo de descanso',
+        reduceRound: 'Diminuir tempo do round',
+        increaseRound: 'Aumentar tempo do round',
+        reduceRest: 'Diminuir tempo de descanso',
+        increaseRest: 'Aumentar tempo de descanso',
+        settingsHint: 'Formato minutos:segundos. Os campos ficam travados enquanto o timer roda.',
+        alerts: 'Avisos sonoros',
+        last10: 'Últimos 10 segundos',
+        last10Desc: 'Beep curto a cada segundo, no round e no descanso.',
+        endPhase: 'Fim da fase',
+        endPhaseDesc: 'Beep longo e a próxima fase começa sozinha.',
+        round: 'ROUND',
+        rest: 'DESCANSO',
+        nextRest: 'Próximo: descanso · {time}',
+        nextRound: 'Próximo: round {n} · {time}',
+    },
+}
+
+const langButtons = document.querySelectorAll('.lang-btn')
+let currentLang = 'en'
+
+function t(key, vars = {}) {
+    let text = translations[currentLang][key]
+    for (const [name, value] of Object.entries(vars)) {
+        text = text.replace('{' + name + '}', value)
+    }
+    return text
+}
+
+function applyTranslations() {
+    document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en'
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.dataset.i18n)
+    })
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        el.setAttribute('aria-label', t(el.dataset.i18nAria))
+    })
+
+    langButtons.forEach((btn) => {
+        const active = btn.dataset.lang === currentLang
+        btn.classList.toggle('is-active', active)
+        btn.setAttribute('aria-pressed', active)
+    })
+
+    render()
+}
+
+function setLanguage(lang) {
+    currentLang = lang
+    localStorage.setItem('fighttimer-lang', lang)
+    applyTranslations()
+}
+
+function detectLanguage() {
+    const saved = localStorage.getItem('fighttimer-lang')
+    if (saved in translations) return saved
+    return navigator.language.startsWith('pt') ? 'pt' : 'en'
+}
+
+langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang))
+})
 
 let phase = 'round'
 let roundNumber = 1
@@ -109,10 +212,10 @@ function renderButton() {
     const icon = startBtn.querySelector('svg')
 
     if (running) {
-        startBtnLabel.textContent = 'Pause'
+        startBtnLabel.textContent = t("pause")
         icon.innerHTML = ICON_PAUSE
     } else {
-        startBtnLabel.textContent = started ? 'Continue' : 'Start'
+        startBtnLabel.textContent = started ? t("continue") : t("start")
         icon.innerHTML = ICON_PLAY
     }
 }
@@ -129,12 +232,14 @@ function render() {
     progressFillEl.style.setProperty('--progress', progress + '%')
 
     if (phase === 'round') {
-        phaseLabelEl.textContent = 'ROUND ' + roundNumber
-        nextInfoEl.textContent = 'Next: rest · ' + formatTime(settings['rest-time'])
+        phaseLabelEl.textContent = t('round') + ' ' + roundNumber
+        nextInfoEl.textContent = t('nextRest', { time: formatTime(settings['rest-time']) })
     } else {
-        phaseLabelEl.textContent = 'REST'
-        nextInfoEl.textContent =
-            'Next: round ' + (roundNumber + 1) + ' · ' + formatTime(settings['round-time'])
+        phaseLabelEl.textContent = t('rest')
+        nextInfoEl.textContent = t('nextRound', {
+            n: roundNumber + 1,
+            time: formatTime(settings['round-time']),
+        })
     }
 
     timerEl.classList.toggle('is-rest', phase === 'rest')
@@ -145,7 +250,7 @@ function render() {
 
     document.title = started
         ? formatTime(displaySecs) + ' · Fight Timer'
-        : 'Fight Timer';
+        : 'Fight Timer'
 
     renderButton()
 }
@@ -193,7 +298,7 @@ function tick() {
         }
         beepEnd()
     } else {
-        const secs = Math.ceil(remainingMs / 1000);
+        const secs = Math.ceil(remainingMs / 1000)
         if (secs <= WARNING_SECS && secs >= 1 && secs !== lastBeepSecond) {
             lastBeepSecond = secs
             beepWarning()
@@ -263,8 +368,8 @@ startBtn.addEventListener('click', () => {
 resetBtn.addEventListener('click', reset)
 
 function commitSetting(id, secs) {
-    settings[id] = secs;
-    settingInputs[id].value = formatTime(secs);
+    settings[id] = secs
+    settingInputs[id].value = formatTime(secs)
 
     if (!started) {
         setIdleState()
@@ -289,7 +394,7 @@ Object.entries(settingInputs).forEach(([id, input]) => {
 
 stepButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-        const id = btn.dataset.target;
+        const id = btn.dataset.target
         const step = Number(btn.dataset.step)
         commitSetting(id, clamp(settings[id] + step, MIN_SECS, MAX_SECS))
     })
@@ -302,5 +407,6 @@ document.addEventListener('visibilitychange', () => {
     }
 })
 
+currentLang = detectLanguage()
 setIdleState()
-render()
+applyTranslations()
