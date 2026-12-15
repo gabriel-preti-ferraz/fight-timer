@@ -6,7 +6,7 @@
 ![GitHub open pull requests](https://img.shields.io/github/issues-pr/gabriel-preti-ferraz/fight-timer?style=for-the-badge)
 
 
-<img src="assets/desktop.png"> <img src="assets/mobile.png">
+<img src="assets/desktop.png">
 
 > A simple, distraction-free interval timer for combat sports. Set the round and rest times, press start, and it cycles round → rest → round until you stop it, with audible warnings in the last 10 seconds and at the end of every phase.
 
