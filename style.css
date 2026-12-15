@@ -46,6 +46,10 @@ input {
     font-family: inherit;
 }
 
+button {
+    touch-action: manipulation;
+}
+
 h1 {
     color: var(--text);
     font: var(--h1);
