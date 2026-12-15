@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="assets/logo.png" width="96" alt="Fight Timer logo">
-</p>
-
-# Fight Timer
+# <img src="assets/logo.png" width="40" align="center"> Fight Timer
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/gabriel-preti-ferraz/fight-timer?style=for-the-badge)
 ![GitHub forks](https://img.shields.io/github/forks/gabriel-preti-ferraz/fight-timer?style=for-the-badge)
